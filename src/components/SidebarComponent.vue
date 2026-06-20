@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Calendar, Home, BanknoteArrowDown, BanknoteArrowUp, History, Landmark, LogOut } from '@lucide/vue'
+import { Home, BanknoteArrowDown, BanknoteArrowUp, History, Landmark, LogOut } from '@lucide/vue'
 import {
   Sidebar,
   SidebarContent,
@@ -12,6 +12,14 @@ import {
   SidebarHeader,
   SidebarFooter,
 } from '@/components/ui/sidebar'
+import Button from './ui/button/Button.vue';
+import api from '@/composables/api'
+import { useRouter } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
+
+const router = useRouter();
+const authStore = useAuthStore();
+
 const items = [
   {
     title: 'Dashboard',
@@ -34,6 +42,14 @@ const items = [
     icon: History,
   },
 ]
+
+const logout = () => {
+  api.post('/logout').then(async () => {
+    await authStore.clearAuth();
+    router.push({ name: 'login' });
+  })
+}
+  
 </script>
 
 <template>
@@ -72,10 +88,10 @@ const items = [
     <SidebarMenu>
       <SidebarMenuItem>
         <SidebarMenuButton as-child tooltip="Sair">
-          <router-link to="/logout">
+          <Button variant="outline" class="w-full" @click="logout">
             <LogOut />
             <span>Sair</span>
-          </router-link>
+          </Button>
         </SidebarMenuButton>
       </SidebarMenuItem>
     </SidebarMenu>

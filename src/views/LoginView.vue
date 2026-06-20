@@ -14,7 +14,9 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
 import { useAuth } from '@/composables/auth'
+import { useRouter } from 'vue-router'
 
+const router = useRouter()
 const { login } = useAuth()
 
 const email = ref('')
@@ -22,6 +24,13 @@ const password = ref('')
 const loginClick = async () => {
   try {
     await login(email.value, password.value)
+      .catch((error) => {
+        console.error('Login failed:', error)
+        throw error
+      })
+      .then(() => {
+        router.push({ name: 'home' })
+      })
   } catch (error) {
     console.error('Login failed:', error)
   }

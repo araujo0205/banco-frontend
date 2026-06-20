@@ -122,3 +122,12 @@
     @apply bg-background text-foreground;
   }
 }
+
+:root {
+  --icon-size: 20px; /* change once for whole app */
+}
+
+.lucide {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}

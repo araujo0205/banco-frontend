@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import TheWelcome from '../components/TheWelcome.vue'
+import TemplateMain from '@/components/templates/TemplateMain.vue'
+import DashboardPage from '@/components/DashboardPage.vue'
 </script>
 
 <template>
   <main>
-    <TheWelcome />
+    <template-main>
+      <dashboard-page />
+    </template-main>
   </main>
 </template>

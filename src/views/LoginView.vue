@@ -30,7 +30,7 @@ const loginClick = async () => {
 </script>
 
 <template>
-  <div class="flex min-h-screen items-center justify-center">
+  <main class="flex min-h-screen items-center justify-center">
   <Card class="w-full max-w-sm">
     <CardHeader>
       <CardTitle>Login to your account</CardTitle>
@@ -65,5 +65,5 @@ const loginClick = async () => {
       </Button>
     </CardFooter>
   </Card>
-  </div>
+  </main>
 </template>

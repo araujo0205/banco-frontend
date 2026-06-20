@@ -12,13 +12,13 @@ import {
   SidebarHeader,
   SidebarFooter,
 } from '@/components/ui/sidebar'
-import Button from './ui/button/Button.vue';
+import Button from './ui/button/Button.vue'
 import api from '@/composables/api'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 
-const router = useRouter();
-const authStore = useAuthStore();
+const router = useRouter()
+const authStore = useAuthStore()
 
 const items = [
   {
@@ -45,25 +45,24 @@ const items = [
 
 const logout = () => {
   api.post('/logout').then(async () => {
-    await authStore.clearAuth();
-    router.push({ name: 'login' });
+    await authStore.clearAuth()
+    router.push({ name: 'login' })
   })
 }
-  
 </script>
 
 <template>
   <Sidebar collapsible="icon">
     <SidebarHeader>
       <SidebarMenu>
-          <SidebarMenuItem>
-              <SidebarMenuButton as-child>
-                  <router-link to="/">
-                      <Landmark />
-                      <span>Banco</span>
-                  </router-link>
-              </SidebarMenuButton>
-          </SidebarMenuItem>
+        <SidebarMenuItem>
+          <SidebarMenuButton as-child>
+            <router-link to="/">
+              <Landmark />
+              <span>Banco</span>
+            </router-link>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
       </SidebarMenu>
     </SidebarHeader>
 
@@ -84,17 +83,17 @@ const logout = () => {
       </SidebarGroup>
     </SidebarContent>
 
-  <SidebarFooter>
-    <SidebarMenu>
-      <SidebarMenuItem>
-        <SidebarMenuButton as-child tooltip="Sair">
-          <Button variant="outline" class="w-full" @click="logout">
-            <LogOut />
-            <span>Sair</span>
-          </Button>
-        </SidebarMenuButton>
-      </SidebarMenuItem>
-    </SidebarMenu>
-  </SidebarFooter>
+    <SidebarFooter>
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <SidebarMenuButton as-child tooltip="Sair">
+            <Button variant="outline" class="w-full" @click="logout">
+              <LogOut />
+              <span>Sair</span>
+            </Button>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      </SidebarMenu>
+    </SidebarFooter>
   </Sidebar>
 </template>

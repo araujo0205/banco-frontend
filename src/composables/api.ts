@@ -1,14 +1,14 @@
-import axios from "axios";
+import axios from 'axios'
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_BACKEND_URL,
-  headers: { 
-    "Content-Type": "application/json", 
-    "Accept": "application/json",  
-    "X-Requested-With": "XMLHttpRequest"
-},
+  headers: {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+    'X-Requested-With': 'XMLHttpRequest',
+  },
   withCredentials: true,
   withXSRFToken: true,
-});
+})
 
-export default api;
+export default api

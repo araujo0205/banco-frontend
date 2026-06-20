@@ -6,13 +6,13 @@ import SidebarComponent from '@/components/SidebarComponent.vue'
 
 <template>
   <SidebarProvider>
-    
     <SidebarComponent />
 
     <main class="w-full">
-      <SidebarTrigger /> <div class="p-4">
-        <slot /> </div>
+      <SidebarTrigger />
+      <div class="p-4">
+        <slot />
+      </div>
     </main>
-    
   </SidebarProvider>
 </template>

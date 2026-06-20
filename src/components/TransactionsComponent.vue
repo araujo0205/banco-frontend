@@ -76,9 +76,7 @@ const invoices = [
         <TableHead>Data</TableHead>
         <TableHead>Tipo</TableHead>
         <TableHead>Valor</TableHead>
-        <TableHead class="text-right">
-          Saldo
-        </TableHead>
+        <TableHead class="text-right"> Saldo </TableHead>
       </TableRow>
     </TableHeader>
     <TableBody>

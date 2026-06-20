@@ -8,11 +8,10 @@ const { inputRef, formattedValue, numberValue, setValue } = useCurrencyInput({
   currency: 'BRL',
   hideCurrencySymbolOnFocus: false,
   hideGroupingSeparatorOnFocus: false,
-  precision: 2, 
-  valueRange: { min: 0 }, 
-  autoDecimalDigits: true
+  precision: 2,
+  valueRange: { min: 0 },
+  autoDecimalDigits: true,
 })
-
 </script>
 
 <template>

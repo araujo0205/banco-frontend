@@ -33,28 +33,27 @@ const router = createRouter({
       name: 'transactions',
       component: () => import('../views/TransactionsView.vue'),
       meta: { requiresAuth: true },
-    }
+    },
   ],
 })
 
-
 router.beforeEach(async (to, from) => {
-  const authStore = useAuthStore();
+  const authStore = useAuthStore()
   if (!authStore.isAuthChecked) {
-    await authStore.checkAuth();
+    await authStore.checkAuth()
   }
 
-  const isAuthRequired = to.matched.some(record => record.meta.requiresAuth)
+  const isAuthRequired = to.matched.some((record) => record.meta.requiresAuth)
 
   if (isAuthRequired && !authStore.isAuthenticated) {
-    return { 
-      name: 'login', 
-      query: { redirect: to.fullPath } 
+    return {
+      name: 'login',
+      query: { redirect: to.fullPath },
     }
-  }  
+  }
 
   if (to.name === 'login' && authStore.isAuthenticated) {
-    return { name: 'home' };
+    return { name: 'home' }
   }
 })
 

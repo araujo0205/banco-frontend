@@ -35,44 +35,37 @@ const loginClick = async () => {
     console.error('Login failed:', error)
   }
 }
-
 </script>
 
 <template>
   <main class="flex min-h-screen items-center justify-center">
-  <Card class="w-full max-w-sm">
-    <CardHeader>
-      <CardTitle>Login to your account</CardTitle>
-      <CardDescription>
-        Enter your email below to login to your account
-      </CardDescription>
-      <CardAction>
-        <Button variant="link">
-          Sign Up
-        </Button>
-      </CardAction>
-    </CardHeader>
-    <CardContent>
-      <form>
-        <div class="grid w-full items-center gap-4">
-          <div class="flex flex-col space-y-1.5">
-            <Label for="email">Email</Label>
-            <Input v-model="email" id="email" type="email" placeholder="m@example.com" />
-          </div>
-          <div class="flex flex-col space-y-1.5">
-            <div class="flex items-center">
-              <Label for="password">Password</Label>
+    <Card class="w-full max-w-sm">
+      <CardHeader>
+        <CardTitle>Login to your account</CardTitle>
+        <CardDescription> Enter your email below to login to your account </CardDescription>
+        <CardAction>
+          <Button variant="link"> Sign Up </Button>
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        <form>
+          <div class="grid w-full items-center gap-4">
+            <div class="flex flex-col space-y-1.5">
+              <Label for="email">Email</Label>
+              <Input v-model="email" id="email" type="email" placeholder="m@example.com" />
             </div>
-            <Input v-model="password" id="password" type="password" />
+            <div class="flex flex-col space-y-1.5">
+              <div class="flex items-center">
+                <Label for="password">Password</Label>
+              </div>
+              <Input v-model="password" id="password" type="password" />
+            </div>
           </div>
-        </div>
-      </form>
-    </CardContent>
-    <CardFooter class="flex flex-col gap-2">
-      <Button @click="loginClick" class="w-full">
-        Login
-      </Button>
-    </CardFooter>
-  </Card>
+        </form>
+      </CardContent>
+      <CardFooter class="flex flex-col gap-2">
+        <Button @click="loginClick" class="w-full"> Login </Button>
+      </CardFooter>
+    </Card>
   </main>
 </template>

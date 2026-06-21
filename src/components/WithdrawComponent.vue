@@ -3,6 +3,8 @@ import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { useCurrencyInput } from 'vue-currency-input'
+import { toast } from 'vue-sonner'
+import { create } from '@/composables/Transactions'
 
 const { inputRef, formattedValue, numberValue, setValue } = useCurrencyInput({
   currency: 'BRL',
@@ -12,6 +14,15 @@ const { inputRef, formattedValue, numberValue, setValue } = useCurrencyInput({
   valueRange: { min: 0 },
   autoDecimalDigits: true,
 })
+
+const onSubmit = async () => {
+  try {
+    await create({ value: numberValue.value, type: 'withdrawal' })
+    toast.success(`Saque de ${formattedValue.value} realizado com sucesso!`)
+  } catch (error) {
+    toast.error('Erro ao realizar saque')
+  }
+}
 </script>
 
 <template>
@@ -21,7 +32,7 @@ const { inputRef, formattedValue, numberValue, setValue } = useCurrencyInput({
         <Label for="amount">Valor</Label>
         <Input v-model="formattedValue" ref="inputRef" type="text" placeholder="R$ 0,00" />
       </div>
-      <Button class="w-full mt-4">Realizar Saque</Button>
+      <Button @click="onSubmit" class="w-full mt-4">Realizar Saque</Button>
     </div>
   </div>
 </template>

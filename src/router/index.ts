@@ -11,28 +11,33 @@ const router = createRouter({
       component: () => import('../views/LoginView.vue'),
     },
     {
+      path: '/register',
+      name: 'register',
+      component: () => import('../views/RegisterView.vue'),
+    },
+    {
       path: '/',
       name: 'home',
       component: HomeView,
-      meta: { requiresAuth: true },
+      meta: { requiresAuth: true, title: 'Dashboard' },
     },
     {
       path: '/saque',
       name: 'withdraw',
       component: () => import('../views/WithdrawView.vue'),
-      meta: { requiresAuth: true },
+      meta: { requiresAuth: true, title: 'Saque' },
     },
     {
       path: '/deposito',
       name: 'deposit',
       component: () => import('../views/DepositView.vue'),
-      meta: { requiresAuth: true },
+      meta: { requiresAuth: true, title: 'Depósito' },
     },
     {
       path: '/transacoes',
       name: 'transactions',
       component: () => import('../views/TransactionsView.vue'),
-      meta: { requiresAuth: true },
+      meta: { requiresAuth: true, title: 'Transações' },
     },
   ],
 })

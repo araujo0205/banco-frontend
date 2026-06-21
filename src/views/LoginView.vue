@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import 'vue-sonner/style.css'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -10,62 +10,89 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
+import {
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-
 import { useAuth } from '@/composables/auth'
 import { useRouter } from 'vue-router'
+import { useForm } from 'vee-validate'
+import { toTypedSchema } from '@vee-validate/zod'
+import * as z from 'zod'
+import { toast } from 'vue-sonner'
+import { Toaster } from '@/components/ui/sonner'
 
 const router = useRouter()
 const { login } = useAuth()
 
-const email = ref('')
-const password = ref('')
-const loginClick = async () => {
-  try {
-    await login(email.value, password.value)
-      .catch((error) => {
-        console.error('Login failed:', error)
-        throw error
-      })
-      .then(() => {
-        router.push({ name: 'home' })
-      })
-  } catch (error) {
-    console.error('Login failed:', error)
-  }
-}
+const loginSchema = z.object({
+  email: z.string().email({ message: 'Endereço de email inválido' }),
+  password: z.string().min(6, { message: 'A senha deve ter pelo menos 6 caracteres' }),
+})
+
+const form = useForm({
+  validationSchema: toTypedSchema(loginSchema),
+  initialValues: {
+    email: 'admin@admin.com',
+    password: 'password',
+  },
+})
+
+const onSubmit = form.handleSubmit((data) => {
+  login(data.email, data.password)
+    .then(() => {
+      toast.success('Login bem-sucedido!')
+      router.push({ name: 'home' })
+    })
+    .catch((error) => {
+      console.error('Login failed:', error)
+      toast.error('Falha no login. Verifique suas credenciais e tente novamente.')
+    })
+})
 </script>
 
 <template>
-  <main class="flex min-h-screen items-center justify-center">
-    <Card class="w-full max-w-sm">
-      <CardHeader>
-        <CardTitle>Login to your account</CardTitle>
-        <CardDescription> Enter your email below to login to your account </CardDescription>
-        <CardAction>
-          <Button variant="link"> Sign Up </Button>
-        </CardAction>
-      </CardHeader>
-      <CardContent>
-        <form>
-          <div class="grid w-full items-center gap-4">
-            <div class="flex flex-col space-y-1.5">
-              <Label for="email">Email</Label>
-              <Input v-model="email" id="email" type="email" placeholder="m@example.com" />
-            </div>
-            <div class="flex flex-col space-y-1.5">
-              <div class="flex items-center">
-                <Label for="password">Password</Label>
-              </div>
-              <Input v-model="password" id="password" type="password" />
-            </div>
+  <div>
+    <main class="flex min-h-screen items-center justify-center">
+      <Card class="w-full max-w-sm">
+        <CardHeader>
+          <CardTitle>Faça login</CardTitle>
+          <CardDescription> Insira seu email abaixo para fazer login na sua conta </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form id="form-login" @submit="onSubmit">
+            <FormField v-slot="{ componentField }" name="email">
+              <FormItem>
+                <FormLabel>Email</FormLabel>
+                <FormControl>
+                  <Input placeholder="m@example.com" v-bind="componentField" />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            </FormField>
+            <FormField v-slot="{ componentField }" name="password">
+              <FormItem>
+                <FormLabel>Senha</FormLabel>
+                <FormControl>
+                  <Input type="password" placeholder="********" v-bind="componentField" />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            </FormField>
+          </form>
+        </CardContent>
+        <CardFooter class="flex flex-col gap-2">
+          <Button type="submit" form="form-login" class="w-full"> Login </Button>
+          <div class="text-center">
+            <router-link :to="{ name: 'register' }">Não tem uma conta? Cadastre-se</router-link>
           </div>
-        </form>
-      </CardContent>
-      <CardFooter class="flex flex-col gap-2">
-        <Button @click="loginClick" class="w-full"> Login </Button>
-      </CardFooter>
-    </Card>
-  </main>
+        </CardFooter>
+      </Card>
+    </main>
+    <Toaster position="top-center" />
+  </div>
 </template>

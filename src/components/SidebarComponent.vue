@@ -13,11 +13,12 @@ import {
   SidebarFooter,
 } from '@/components/ui/sidebar'
 import Button from './ui/button/Button.vue'
-import api from '@/composables/api'
-import { useRouter } from 'vue-router'
+import api from '@/services/api.ts'
+import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 
 const router = useRouter()
+const route = useRoute()
 const authStore = useAuthStore()
 
 const items = [
@@ -49,6 +50,11 @@ const logout = () => {
     router.push({ name: 'login' })
   })
 }
+
+const isCurrentUrl = (url: string) => {
+  console.log('Current route:', route.path)
+  return route.path === url
+}
 </script>
 
 <template>
@@ -71,7 +77,7 @@ const logout = () => {
         <SidebarGroupContent>
           <SidebarMenu>
             <SidebarMenuItem v-for="item in items" :key="item.title">
-              <SidebarMenuButton as-child :tooltip="item.title">
+              <SidebarMenuButton as-child :tooltip="item.title" :is-active="isCurrentUrl(item.url)">
                 <router-link :to="item.url">
                   <component :is="item.icon" />
                   <span>{{ item.title }}</span>

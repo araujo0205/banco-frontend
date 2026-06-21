@@ -1,4 +1,4 @@
-import api from './api'
+import api from '../services/api'
 import { useAuthStore } from '@/stores/auth'
 
 const authStore = useAuthStore()
@@ -16,18 +16,12 @@ export function useAuth() {
         await authStore.checkAuth()
         resolve(true)
       } catch (error) {
-        console.error('Login failed:', error)
         reject(error)
       }
     })
   }
 
-  const register = async (
-    name: string,
-    email: string,
-    password: string,
-    passwordConfirmation: string,
-  ) => {
+  const register = async (name: string,email: string,password: string,passwordConfirmation: string) => {
     await csrf()
     await api.post('/register', {
       name,
@@ -35,6 +29,7 @@ export function useAuth() {
       password,
       password_confirmation: passwordConfirmation,
     })
+    await authStore.checkAuth()
   }
 
   const logout = async () => {

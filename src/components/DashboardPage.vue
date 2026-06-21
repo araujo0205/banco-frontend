@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import TemplateMain from '@/components/templates/TemplateMain.vue'
 import {
   Card,
   CardAction,
@@ -21,6 +20,19 @@ import {
 } from '@/components/ui/item'
 import { Button } from '@/components/ui/button'
 import { TrendingUp, TrendingDown, TrendingUpDown } from '@lucide/vue'
+
+defineProps<{
+  balance: number
+  totalWithdrawn: number
+  totalDeposit: number
+}>()
+
+const formatCurrency = (value: number) => {
+  return new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+  }).format(value)
+}
 </script>
 
 <template>
@@ -31,7 +43,7 @@ import { TrendingUp, TrendingDown, TrendingUpDown } from '@lucide/vue'
       <CardHeader>
         <CardDescription>Saldo</CardDescription>
         <CardTitle class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-          $1,250.00
+          {{ formatCurrency(balance) }}
         </CardTitle>
         <CardAction>
           <TrendingUpDown class="" />
@@ -42,7 +54,7 @@ import { TrendingUp, TrendingDown, TrendingUpDown } from '@lucide/vue'
       <CardHeader>
         <CardDescription>Depositado</CardDescription>
         <CardTitle class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-          $1,250.00
+          {{ formatCurrency(totalDeposit) }}
         </CardTitle>
         <CardAction>
           <TrendingUp class="mr-2 text-green-500" />
@@ -53,7 +65,7 @@ import { TrendingUp, TrendingDown, TrendingUpDown } from '@lucide/vue'
       <CardHeader>
         <CardDescription>Sacado</CardDescription>
         <CardTitle class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-          $1,250.00
+          {{ formatCurrency(totalWithdrawn) }}
         </CardTitle>
         <CardAction>
           <TrendingDown class="mr-2 text-red-500" />

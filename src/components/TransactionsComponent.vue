@@ -16,61 +16,46 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from '@/components/ui/pagination'
-const invoices = [
-  {
-    id: 1,
-    Data: '01/01/2024',
-    Tipo: 'Crédito',
-    Valor: 'R$ 250,00',
-    Saldo: 'R$ 250,00',
-  },
-  {
-    id: 2,
-    Data: '02/01/2024',
-    Tipo: 'Débito',
-    Valor: 'R$ 150,00',
-    Saldo: 'R$ 100,00',
-  },
-  {
-    id: 3,
-    Data: '03/01/2024',
-    Tipo: 'Débito',
-    Valor: 'R$ 350,00',
-    Saldo: 'R$ 0,00',
-  },
-  {
-    id: 4,
-    Data: '04/01/2024',
-    Tipo: 'Crédito',
-    Valor: 'R$ 450,00',
-    Saldo: 'R$ 450,00',
-  },
-  {
-    id: 5,
-    Data: '05/01/2024',
-    Tipo: 'Crédito',
-    Valor: 'R$ 550,00',
-    Saldo: 'R$ 550,00',
-  },
-  {
-    id: 6,
-    Data: '06/01/2024',
-    Tipo: 'Débito',
-    Valor: 'R$ 200,00',
-    Saldo: 'R$ 350,00',
-  },
-  {
-    id: 7,
-    Data: '07/01/2024',
-    Tipo: 'Débito',
-    Valor: 'R$ 300,00',
-    Saldo: 'R$ 50,00',
-  },
-]
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@/components/ui/empty'
+import { Inbox } from '@lucide/vue'
+// const invoices = [
+//   {
+//     id: 1,
+//     Data: '01/01/2024',
+//     Tipo: 'Crédito',
+//     Valor: 'R$ 250,00',
+//     Saldo: 'R$ 250,00',
+//   },
+// ]
+
+defineProps<{
+  transactions: any[]
+  pagination: {
+    current_page: number
+    per_page: number
+    last_page: number
+    total: number
+  }
+}>()
 </script>
 
 <template>
-  <Table>
+  <Empty v-if="transactions.length === 0">
+    <EmptyHeader>
+      <EmptyMedia variant="icon">
+        <Inbox />
+      </EmptyMedia>
+      <EmptyTitle> Não há transações </EmptyTitle>
+    </EmptyHeader>
+  </Empty>
+  <Table v-else>
     <TableHeader>
       <TableRow>
         <TableHead>Data</TableHead>
@@ -80,21 +65,26 @@ const invoices = [
       </TableRow>
     </TableHeader>
     <TableBody>
-      <TableRow v-for="invoice in invoices" :key="invoice.id">
+      <TableRow v-for="transaction in transactions" :key="transaction.id">
         <TableCell class="font-medium">
-          {{ invoice.Data }}
+          {{ transaction.Data }}
         </TableCell>
-        <TableCell>{{ invoice.Tipo }}</TableCell>
-        <TableCell>{{ invoice.Valor }}</TableCell>
+        <TableCell>{{ transaction.Tipo }}</TableCell>
+        <TableCell>{{ transaction.Valor }}</TableCell>
         <TableCell class="text-right">
-          {{ invoice.Saldo }}
+          {{ transaction.Saldo }}
         </TableCell>
       </TableRow>
     </TableBody>
     <TableFooter>
       <TableRow>
         <TableCell colspan="4">
-          <Pagination v-slot="{ page }" :items-per-page="10" :total="50" :default-page="2">
+          <Pagination
+            v-slot="{ page }"
+            :items-per-page="pagination.per_page"
+            :total="pagination.total"
+            :default-page="pagination.current_page"
+          >
             <PaginationContent v-slot="{ items }">
               <PaginationPrevious />
 

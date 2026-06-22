@@ -5,8 +5,9 @@ import { Button } from '@/components/ui/button'
 import { useCurrencyInput } from 'vue-currency-input'
 import { toast } from 'vue-sonner'
 import { create } from '@/composables/Transactions'
+import { useAuthStore } from '@/stores/auth'
 
-const { formattedValue, numberValue } = useCurrencyInput({
+const { inputRef, formattedValue, numberValue, setValue } = useCurrencyInput({
   currency: 'BRL',
   hideCurrencySymbolOnFocus: false,
   hideGroupingSeparatorOnFocus: false,
@@ -15,10 +16,18 @@ const { formattedValue, numberValue } = useCurrencyInput({
   autoDecimalDigits: true,
 })
 
+const authStore = useAuthStore()
+
 const onSubmit = async () => {
   try {
+    if (numberValue.value > authStore.balance) {
+      toast.error('Saldo insuficiente para realizar o saque')
+      return
+    }
+
     await create({ value: numberValue.value, type: 'withdrawal' })
     toast.success(`Saque de ${formattedValue.value} realizado com sucesso!`)
+    setValue(0) 
   } catch (error) {
     console.error('Erro ao realizar saque:', error)
     toast.error('Erro ao realizar saque')

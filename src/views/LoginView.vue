@@ -30,7 +30,7 @@ const loginSchema = z.object({
 const form = useForm({
   validationSchema: toTypedSchema(loginSchema),
   initialValues: {
-    email: 'admin@admin.com',
+    email: 'david.souza@example.com',
     password: 'password',
   },
 })

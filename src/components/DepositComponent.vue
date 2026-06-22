@@ -7,7 +7,7 @@ import { useCurrencyInput } from 'vue-currency-input'
 import { toast } from 'vue-sonner'
 import { create } from '@/composables/Transactions'
 
-const { formattedValue, numberValue } = useCurrencyInput({
+const { inputRef, formattedValue, numberValue, setValue } = useCurrencyInput({
   currency: 'BRL',
   hideCurrencySymbolOnFocus: false,
   hideGroupingSeparatorOnFocus: false,
@@ -20,6 +20,7 @@ const onSubmit = async () => {
   try {
     await create({ value: numberValue.value, type: 'deposit' })
     toast.success(`Depósito de ${formattedValue.value} realizado com sucesso!`)
+    setValue(0) 
   } catch (error) {
     console.error('Erro ao realizar depósito:', error)
     toast.error('Erro ao realizar depósito')

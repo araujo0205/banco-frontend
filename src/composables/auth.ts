@@ -21,7 +21,12 @@ export function useAuth() {
     })
   }
 
-  const register = async (name: string,email: string,password: string,passwordConfirmation: string) => {
+  const register = async (
+    name: string,
+    email: string,
+    password: string,
+    passwordConfirmation: string,
+  ) => {
     await csrf()
     await api.post('/register', {
       name,

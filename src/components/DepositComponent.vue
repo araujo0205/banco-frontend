@@ -32,7 +32,7 @@ const onSubmit = async () => {
     <div class="grid w-full max-w-sm gap-6">
       <div class="flex flex-col space-y-1.5">
         <Label for="amount">Valor</Label>
-            <Input v-model="formattedValue" ref="inputRef" type="text" placeholder="R$ 0,00" />
+        <Input v-model="formattedValue" ref="inputRef" type="text" placeholder="R$ 0,00" />
       </div>
       <Button @click="onSubmit" class="w-full mt-4">Realizar Depósito</Button>
     </div>

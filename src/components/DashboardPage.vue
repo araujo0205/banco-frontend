@@ -20,19 +20,12 @@ import {
 } from '@/components/ui/item'
 import { Button } from '@/components/ui/button'
 import { TrendingUp, TrendingDown, TrendingUpDown } from '@lucide/vue'
-
+import formatCurrency from '@/composables/FormatCurrenct'
 defineProps<{
   balance: number
   totalWithdrawn: number
   totalDeposit: number
 }>()
-
-const formatCurrency = (value: number) => {
-  return new Intl.NumberFormat('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-  }).format(value)
-}
 </script>
 
 <template>

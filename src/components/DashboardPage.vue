@@ -16,13 +16,22 @@ import {
   ItemGroup,
   ItemMedia,
 } from '@/components/ui/item'
+import {
+  Empty,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@/components/ui/empty'
 import { Button } from '@/components/ui/button'
-import { TrendingUp, TrendingDown, TrendingUpDown } from '@lucide/vue'
+import { TrendingUp, TrendingDown, TrendingUpDown, Inbox } from '@lucide/vue'
 import formatCurrency from '@/composables/FormatCurrency'
+import formatDateTime from '@/composables/FormatDateTime'
+
 defineProps<{
   balance: number
   totalWithdrawn: number
   totalDeposit: number
+  transactions: []
 }>()
 </script>
 
@@ -66,60 +75,30 @@ defineProps<{
   </div>
   <div class="p-4">
     <ItemGroup>
-      <Item>
+      <Empty v-if="transactions.length === 0">
+        <EmptyMedia>
+          <Inbox /> 
+        </EmptyMedia>
+        <EmptyHeader>
+          <EmptyTitle>Não há nenhuma transação</EmptyTitle>
+        </EmptyHeader>
+      </Empty>
+      <Item v-for="(transaction, index) in transactions" :key="index">
         <ItemMedia>
-          <TrendingUp class="text-green-500" />
+          <component
+            :is="transaction.type === 'deposit' ? TrendingUp : TrendingDown"
+            :class="transaction.type === 'deposit' ? 'text-green-500' : 'text-red-500'"
+          />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Depósito de R$ 500,00</ItemTitle>
-          <ItemDescription>20 de Junho, 2024</ItemDescription>
+          <ItemTitle>{{ transaction.type === 'deposit' ? 'Depósito' : 'Saque' }} de {{ formatCurrency(transaction.value) }}</ItemTitle>
+          <ItemDescription>{{ formatDateTime(transaction.createdAt) }}</ItemDescription>
         </ItemContent>
-        <ItemActions> Saldo: R$ 500,00 </ItemActions>
+        <ItemActions> Saldo: {{ formatCurrency(transaction.balanceAfter) }} </ItemActions>
       </Item>
       <ItemSeparator />
-      <Item>
-        <ItemMedia>
-          <TrendingUp class="text-green-500" />
-        </ItemMedia>
-        <ItemContent>
-          <ItemTitle>Saque de R$ 200,00</ItemTitle>
-          <ItemDescription>18 de Junho, 2024</ItemDescription>
-        </ItemContent>
-        <ItemActions>
-          <TrendingDown class="text-red-500" />
-        </ItemActions>
-      </Item>
-      <ItemSeparator />
-      <Item>
-        <ItemContent>
-          <ItemTitle>Depósito de R$ 300,00</ItemTitle>
-          <ItemDescription>15 de Junho, 2024</ItemDescription>
-        </ItemContent>
-        <ItemActions>
-          <TrendingUp class="text-green-500" />
-        </ItemActions>
-      </Item>
-      <ItemSeparator />
-      <Item>
-        <ItemContent>
-          <ItemTitle>Saque de R$ 200,00</ItemTitle>
-          <ItemDescription>18 de Junho, 2024</ItemDescription>
-        </ItemContent>
-        <ItemActions>
-          <TrendingDown class="text-red-500" />
-        </ItemActions>
-      </Item>
-      <ItemSeparator />
-      <Item>
-        <ItemContent>
-          <ItemTitle>Depósito de R$ 300,00</ItemTitle>
-          <ItemDescription>15 de Junho, 2024</ItemDescription>
-        </ItemContent>
-        <ItemActions>
-          <TrendingUp class="text-green-500" />
-        </ItemActions>
-      </Item>
+      
     </ItemGroup>
-    <Button variant="outline" class="w-full mt-4">Ver mais</Button>
+    <router-link v-if="transactions.length > 0" :to="{ name: 'transactions' }" class="w-full mt-4 inline-block text-center px-4 py-2 rounded">Ver mais</router-link>
   </div>
 </template>

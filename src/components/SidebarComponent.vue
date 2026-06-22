@@ -51,7 +51,6 @@ const logout = () => {
 }
 
 const isCurrentUrl = (url: string) => {
-  console.log('Current route:', route.path)
   return route.path === url
 }
 </script>

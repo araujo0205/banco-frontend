@@ -37,7 +37,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Button } from '@/components/ui/button'
 import { RangeCalendar } from '@/components/ui/range-calendar'
 import { CalendarIcon } from '@lucide/vue'
-
+import formatDateTime from '@/composables/FormatDateTime'
 const props = defineProps<{
   transactions: []
   pagination: {
@@ -61,16 +61,6 @@ const translateType = (type: string) => {
   }
 }
 
-const formatDateTime = (dateString: string) => {
-  const date = new Date(dateString)
-  return date.toLocaleDateString('pt-BR', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
-}
 
 const formatDate = (date: Date) => {
   return date.toLocaleDateString('pt-BR', {

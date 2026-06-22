@@ -14,7 +14,6 @@ const transactions = ref([])
 onMounted(() => {
   list()
     .then((response) => {
-      console.log('Transactions:', response)
       transactions.value = response.data
       pagination.value = response.pagination
     })
@@ -46,11 +45,9 @@ const mountFilters = () => {
 
   filters['page'] = pagination.value.current_page
 
-  console.log('Filtros aplicados:', filters)
 
   list(filters)
     .then((response) => {
-      console.log('Transações filtradas:', response)
       transactions.value = response.data
       pagination.value = response.pagination
     })

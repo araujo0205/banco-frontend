@@ -36,7 +36,7 @@ import {
 } from '@/components/ui/select'
 
 import { Inbox } from '@lucide/vue'
-import formatCurrency from '@/composables/FormatCurrenct'
+import formatCurrency from '@/composables/FormatCurrency'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Button } from '@/components/ui/button'
 import { RangeCalendar } from '@/components/ui/range-calendar'
@@ -46,7 +46,6 @@ import { DateFormatter, getLocalTimeZone, today } from '@internationalized/date'
 import { S } from 'vue-router/dist/index-BQLwgiyK.js'
 
 const defaultPlaceholder = today(getLocalTimeZone())
-
 
 const dateRange = ref({})
 
@@ -70,12 +69,12 @@ const props = defineProps<{
     per_page: number
     last_page: number
     total: number
-  },
+  }
   filter: {
-    type: string,
+    type: string
     dateRange: {
-      start: DateValue | null,
-      end: DateValue | null,
+      start: DateValue | null
+      end: DateValue | null
     }
   }
 }>()
@@ -119,7 +118,7 @@ const updatePage = (page: number) => {
 
 <template>
   <div class="flex flex-col gap-4 mb-4 md:flex-row md:items-center py-4">
-    <Select v-model="filter.type" >
+    <Select v-model="filter.type">
       <SelectTrigger class="w-full md:flex-1">
         <SelectValue placeholder="Filtrar por tipo de transação" />
       </SelectTrigger>

@@ -28,17 +28,20 @@ const filterTransactions = ref({
   dateRange: {
     start: null,
     end: null,
-  }
+  },
 })
 
 const mountFilters = () => {
-  let filters = {}
+  const filters = {}
   if (filterTransactions.value.type && filterTransactions.value.type !== 'all') {
     filters['filter[type]'] = filterTransactions.value.type
   }
 
   if (filterTransactions.value.dateRange.start && filterTransactions.value.dateRange.end) {
-    filters['filter[created_at_between]'] = filterTransactions.value.dateRange.start.toString() + ',' + filterTransactions.value.dateRange.end.toString()
+    filters['filter[created_at_between]'] =
+      filterTransactions.value.dateRange.start.toString() +
+      ',' +
+      filterTransactions.value.dateRange.end.toString()
   }
 
   filters['page'] = pagination.value.current_page
@@ -55,12 +58,12 @@ const mountFilters = () => {
       console.error('Erro ao buscar transações filtradas:', error)
     })
 }
-watch(filterTransactions.value, (newFilter) => {
+watch(filterTransactions.value, () => {
   pagination.value.current_page = 1
   mountFilters()
 })
 
-const updatePagination = (newPagination: any) => {
+const updatePagination = (newPagination) => {
   pagination.value = newPagination
   mountFilters()
 }
@@ -69,7 +72,12 @@ const updatePagination = (newPagination: any) => {
 <template>
   <main>
     <template-main>
-      <transactions-component :transactions="transactions" :pagination="pagination" v-model:filter="filterTransactions" @updatePagination="updatePagination" />
+      <transactions-component
+        :transactions="transactions"
+        :pagination="pagination"
+        v-model:filter="filterTransactions"
+        @updatePagination="updatePagination"
+      />
     </template-main>
   </main>
 </template>

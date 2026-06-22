@@ -2,9 +2,7 @@
 import {
   Card,
   CardAction,
-  CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
@@ -20,7 +18,7 @@ import {
 } from '@/components/ui/item'
 import { Button } from '@/components/ui/button'
 import { TrendingUp, TrendingDown, TrendingUpDown } from '@lucide/vue'
-import formatCurrency from '@/composables/FormatCurrenct'
+import formatCurrency from '@/composables/FormatCurrency'
 defineProps<{
   balance: number
   totalWithdrawn: number

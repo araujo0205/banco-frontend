@@ -6,7 +6,7 @@ import { useCurrencyInput } from 'vue-currency-input'
 import { toast } from 'vue-sonner'
 import { create } from '@/composables/Transactions'
 
-const { inputRef, formattedValue, numberValue, setValue } = useCurrencyInput({
+const { formattedValue, numberValue } = useCurrencyInput({
   currency: 'BRL',
   hideCurrencySymbolOnFocus: false,
   hideGroupingSeparatorOnFocus: false,
@@ -20,6 +20,7 @@ const onSubmit = async () => {
     await create({ value: numberValue.value, type: 'withdrawal' })
     toast.success(`Saque de ${formattedValue.value} realizado com sucesso!`)
   } catch (error) {
+    console.error('Erro ao realizar saque:', error)
     toast.error('Erro ao realizar saque')
   }
 }

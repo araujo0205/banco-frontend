@@ -9,12 +9,13 @@ export const useAuthStore = defineStore('auth', {
 
   getters: {
     isAuthenticated: (state) => !!state.user,
+    balance: (state) => state.user?.balance || 0,
   },
 
   actions: {
     async checkAuth() {
       try {
-        const response = await api.get('/api/user')
+        const response = await api.get('/user')
         this.user = response.data
       } catch (error) {
         this.user = null

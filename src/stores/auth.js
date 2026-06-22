@@ -1,5 +1,7 @@
 import { defineStore } from 'pinia'
 import api from '@/services/api'
+import { getUser } from '@/composables/User'
+import { useBalanceStore } from './Balance'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -9,14 +11,22 @@ export const useAuthStore = defineStore('auth', {
 
   getters: {
     isAuthenticated: (state) => !!state.user,
-    balance: (state) => state.user?.balance || 0,
   },
 
   actions: {
     async checkAuth() {
       try {
-        const response = await api.get('/user')
-        this.user = response.data
+        const response = await getUser()
+        this.user = {
+          id: response.id,
+          name: response.name,
+          email: response.email,
+        }
+
+        const balanceStore = useBalanceStore()
+
+        console.log('User balance from auth store:', response.account.balance)
+        balanceStore.setBalance(response.account.balance)
       } catch (error) {
         this.user = null
       } finally {

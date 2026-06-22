@@ -4,18 +4,19 @@ import TemplateMain from '@/components/templates/TemplateMain.vue'
 import DashboardPage from '@/components/DashboardPage.vue'
 import api from '@/services/api'
 import { list } from '@/composables/Transactions'
+import { getAccount } from '@/composables/Account'
+
 const balance = ref(0)
 const totalWithdrawn = ref(0)
 const totalDeposit = ref(0)
 const transactions = ref([])
 
 onMounted(() => {
-  api
-    .get('/account')
+  getAccount()
     .then((response) => {
-      balance.value = response.data.balance
-      totalWithdrawn.value = response.data.total_withdrawal
-      totalDeposit.value = response.data.total_deposit
+      balance.value = response.balance
+      totalWithdrawn.value = response.totalWithdrawal
+      totalDeposit.value = response.totalDeposit
     })
     .catch((error) => {
       console.error('Error fetching transactions:', error)

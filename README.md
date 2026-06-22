@@ -1,48 +1,73 @@
-# frontend
+# 🏦 Banco Frontend
 
-This template should help get you started developing with Vue 3 in Vite.
+Frontend da aplicação de gerenciamento bancário desenvolvido com Vue 3, TypeScript e Vite.
 
-## Recommended IDE Setup
+## Descrição do Projeto
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Sistema web para operações bancárias, incluindo depósitos, saques e consulta de transações. A aplicação utiliza Vue 3 como framework principal, Vite como bundler, shadcn-vue para elementos gráficos e Tailwind CSS para estilização. O frontend se comunica com uma API Laravel/PHP através de requisições HTTP autenticadas.
 
-## Recommended Browser Setup
+## Imagens
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+Capturas de tela da aplicação:
 
-## Type Support for `.vue` Imports in TS
+![Dashboard](githubimages/dashboard.png)
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+![Transactions](githubimages/transactions.png)
 
-## Customize configuration
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+## 🌐 Deploy Público
 
-## Project Setup
+A aplicação está disponível em produção em: https://banco.david.tec.br
 
-```sh
+### Usuário para teste
+
+- E-mail: `david.souza@example.com`
+- Senha: `password`
+
+## Informações técnicas
+
+- Vue 3 + Composition API
+- Vite
+- Tailwind CSS + shadcn-vue
+- Pinia
+- Axios
+- Vee-Validate
+
+## Pré-requisitos
+
+Antes de começar, certifique-se de ter instalado:
+
+- Node.js: versão 24.0.0 ou superior
+- npm: versão 10.0.0 ou superior (incluso com Node.js)
+- Backend Laravel: API disponível em https://api.banco.david.tec.br ou rodando localmente em http://localhost:8000
+
+> Nota: Consulte o repositório [do backend](https://github.com/araujo0205/banco-backend) para instruções de instalação da API Laravel.
+
+## Instalar dependências
+
+```bash
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+## Configuração
 
-```sh
+### Configurar variáveis de ambiente (.env)
+
+Crie um arquivo `.env` na raiz do projeto:
+
+```bash
+cp .env.example .env  
+```
+#### Explicação das variáveis:
+- `VITE_BACKEND_URL`: URL base da API do backend Laravel
+
+
+## Como Iniciar o Servidor
+
+### Iniciar o Frontend
+
+```bash
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+A aplicação estará disponível em: http://localhost:5173

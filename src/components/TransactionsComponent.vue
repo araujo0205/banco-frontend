@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
 import {
   Table,
   TableBody,
@@ -12,15 +11,12 @@ import {
 import {
   Pagination,
   PaginationContent,
-  PaginationEllipsis,
   PaginationItem,
   PaginationNext,
   PaginationPrevious,
 } from '@/components/ui/pagination'
 import {
   Empty,
-  EmptyContent,
-  EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
@@ -41,43 +37,18 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Button } from '@/components/ui/button'
 import { RangeCalendar } from '@/components/ui/range-calendar'
 import { CalendarIcon } from '@lucide/vue'
-import type { DateValue } from '@internationalized/date'
-import { DateFormatter, getLocalTimeZone, today } from '@internationalized/date'
-import { S } from 'vue-router/dist/index-BQLwgiyK.js'
-
-const defaultPlaceholder = today(getLocalTimeZone())
-
-const dateRange = ref({})
-
-const df = new DateFormatter('en-US', {
-  dateStyle: 'long',
-})
-// const invoices = [
-//   {
-//     id: 1,
-//     Data: '01/01/2024',
-//     Tipo: 'Crédito',
-//     Valor: 'R$ 250,00',
-//     Saldo: 'R$ 250,00',
-//   },
-// ]
 
 const props = defineProps<{
-  transactions: any[]
+  transactions: []
   pagination: {
     current_page: number
     per_page: number
     last_page: number
     total: number
   }
-  filter: {
-    type: string
-    dateRange: {
-      start: DateValue | null
-      end: DateValue | null
-    }
-  }
 }>()
+
+const filter = defineModel('filter', { default: () => ({ type: '', dateRange: { start: null, end: null } }) })
 
 const translateType = (type: string) => {
   switch (type) {
@@ -131,22 +102,22 @@ const updatePage = (page: number) => {
         </SelectGroup>
       </SelectContent>
     </Select>
-    <Popover v-slot="{ close }">
+    <Popover>
       <PopoverTrigger as-child>
         <Button variant="outline" class="w-full md:flex-2">
           <CalendarIcon />
           {{
-            props.filter.dateRange.start && props.filter.dateRange.end
-              ? formatDate(props.filter.dateRange.start.toDate()) +
+            filter.dateRange.start && filter.dateRange.end
+              ? formatDate(filter.dateRange.start.toDate()) +
                 ' - ' +
-                formatDate(props.filter.dateRange.end.toDate())
+                formatDate(filter.dateRange.end.toDate())
               : 'Escolher período'
           }}
         </Button>
       </PopoverTrigger>
       <PopoverContent class="w-auto p-0" align="start">
         <RangeCalendar
-          v-model="props.filter.dateRange"
+          v-model="filter.dateRange"
           class="rounded-md border shadow-sm"
           :number-of-months="2"
           locale="pt-BR"
@@ -191,7 +162,7 @@ const updatePage = (page: number) => {
             v-slot="{ page }"
             :items-per-page="pagination.per_page"
             :total="pagination.total"
-            v-model:page="pagination.current_page"
+            :page="pagination.current_page"
             @update:page="(page) => updatePage(page)"
           >
             <PaginationContent v-slot="{ items }">
